@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shared budget</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/env.js"></script>
+  </head>
+  <body>
+    <header class="header">
+      <h1>Shared budget</h1>
+      <p class="tagline">Variable spending · shared in real time (poll)</p>
+    </header>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section class="card" aria-labelledby="month-heading">
+      <h2 id="month-heading" class="section-title">Month</h2>
+      <label class="field">
+        <span class="label">View</span>
+        <input type="month" id="month-input" />
+      </label>
+      <p id="readonly-hint" class="hint hidden">Past months are read-only for entries.</p>
+    </section>
+
+    <section class="card" aria-labelledby="limits-heading">
+      <h2 id="limits-heading" class="section-title">Monthly limits</h2>
+      <p class="hint">Applies every month. 0 = no limit (bar hidden).</p>
+      <div id="limits-grid" class="limits-grid"></div>
+      <button type="button" id="save-limits" class="btn primary">Save limits</button>
+    </section>
+
+    <section class="card" aria-labelledby="summary-heading">
+      <h2 id="summary-heading" class="section-title">This month by category</h2>
+      <div id="summary" class="summary"></div>
+    </section>
+
+    <section class="card" id="add-section" aria-labelledby="add-heading">
+      <h2 id="add-heading" class="section-title">Add entry</h2>
+      <form id="add-form" class="form">
+        <label class="field">
+          <span class="label">Amount</span>
+          <input type="number" id="add-amount" min="0.01" step="0.01" required />
+        </label>
+        <label class="field">
+          <span class="label">Description</span>
+          <input type="text" id="add-description" maxlength="200" required />
+        </label>
+        <label class="field">
+          <span class="label">Category</span>
+          <select id="add-category" required></select>
+        </label>
+        <label class="field">
+          <span class="label">Date</span>
+          <input type="date" id="add-date" required />
+        </label>
+        <button type="submit" class="btn primary">Add</button>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="list-heading">
+      <h2 id="list-heading" class="section-title">Entries</h2>
+      <div id="entries-list" class="entries-list"></div>
+    </section>
+
+    <dialog id="edit-dialog" class="dialog">
+      <form id="edit-form" class="form">
+        <h3 class="dialog-title">Edit entry</h3>
+        <input type="hidden" id="edit-id" />
+        <label class="field">
+          <span class="label">Amount</span>
+          <input type="number" id="edit-amount" min="0.01" step="0.01" required />
+        </label>
+        <label class="field">
+          <span class="label">Description</span>
+          <input type="text" id="edit-description" maxlength="200" required />
+        </label>
+        <label class="field">
+          <span class="label">Category</span>
+          <select id="edit-category" required></select>
+        </label>
+        <label class="field">
+          <span class="label">Date</span>
+          <input type="date" id="edit-date" required />
+        </label>
+        <div class="dialog-actions">
+          <button type="submit" class="btn primary">Save</button>
+          <button type="button" id="edit-cancel" class="btn">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "shared-budget-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal shared budget tracker (Supabase + static UI)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
